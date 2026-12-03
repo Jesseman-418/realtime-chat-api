@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
-from app.schemas.user import UserResponse
+from app.schemas.user import PublicUserResponse
 
 
 class RoomCreate(BaseModel):
@@ -27,6 +27,6 @@ class RoomDetailResponse(BaseModel):
     description: str | None
     owner_id: int
     created_at: datetime
-    members: list[UserResponse]
+    members: list[PublicUserResponse]
 
     model_config = {"from_attributes": True}

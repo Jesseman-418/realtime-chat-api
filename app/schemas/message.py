@@ -3,7 +3,7 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
-from app.schemas.user import UserResponse
+from app.schemas.user import PublicUserResponse
 
 
 class MessageCreate(BaseModel):
@@ -13,7 +13,7 @@ class MessageCreate(BaseModel):
 class MessageResponse(BaseModel):
     id: int
     content: str
-    sender: UserResponse
+    sender: PublicUserResponse
     room_id: int
     created_at: datetime
 

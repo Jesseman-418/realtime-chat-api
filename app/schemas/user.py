@@ -16,13 +16,16 @@ class UserLogin(BaseModel):
     password: str
 
 
-class UserResponse(BaseModel):
+class PublicUserResponse(BaseModel):
     id: int
     username: str
-    email: str
     created_at: datetime
 
     model_config = {"from_attributes": True}
+
+
+class UserResponse(PublicUserResponse):
+    email: str
 
 
 class TokenResponse(BaseModel):

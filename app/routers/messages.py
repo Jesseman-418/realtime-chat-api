@@ -54,7 +54,6 @@ async def send_message(
             "sender": {
                 "id": message.sender.id,
                 "username": message.sender.username,
-                "email": message.sender.email,
                 "created_at": message.sender.created_at.isoformat(),
             },
             "room_id": message.room_id,
@@ -146,7 +145,6 @@ async def websocket_endpoint(websocket: WebSocket, room_id: int):
                         "sender": {
                             "id": message.sender.id,
                             "username": message.sender.username,
-                            "email": message.sender.email,
                             "created_at": message.sender.created_at.isoformat(),
                         },
                         "room_id": message.room_id,
