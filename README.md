@@ -1,5 +1,7 @@
 # Realtime Chat API
 
+[Public OpenAPI reference](https://realtime-chat-api-tan.vercel.app/docs) · [CI test runs](https://github.com/Jesseman-418/realtime-chat-api/actions)
+
 A production-style real-time chat API built with **FastAPI**, **WebSockets**, **SQLAlchemy**, and **JWT authentication**. Supports chat rooms, paginated message history, case-insensitive message search, typing indicators, and online presence tracking.
 
 ## Architecture
