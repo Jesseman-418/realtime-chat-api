@@ -202,3 +202,6 @@ on a service that supports WebSocket upgrades and a persistent volume. Set a
 stable `SECRET_KEY` in the host environment. Run one process because presence
 and WebSocket connections are held in memory. Message history is public under
 the current room model, so use sample messages for demos.
+
+The Vercel deployment serves the OpenAPI reference. Run the container to
+exercise the REST operations and WebSocket flows against a running service.
