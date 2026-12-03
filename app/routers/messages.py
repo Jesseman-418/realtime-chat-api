@@ -27,7 +27,7 @@ def get_room_messages(
     """
     Retrieve paginated message history for a room.
     Messages are returned in chronological order (oldest first within the page).
-    Supports optional full-text search via the `search` query parameter.
+    Supports optional case-insensitive message search via the `search` query parameter.
     """
     return get_messages(db, room_id, page=page, limit=limit, search=search)
 

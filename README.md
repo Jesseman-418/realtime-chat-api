@@ -1,6 +1,6 @@
 # Realtime Chat API
 
-A production-style real-time chat API built with **FastAPI**, **WebSockets**, **SQLAlchemy**, and **JWT authentication**. Supports chat rooms, paginated message history, full-text search, typing indicators, and online presence tracking.
+A production-style real-time chat API built with **FastAPI**, **WebSockets**, **SQLAlchemy**, and **JWT authentication**. Supports chat rooms, paginated message history, case-insensitive message search, typing indicators, and online presence tracking.
 
 ## Architecture
 
@@ -188,3 +188,17 @@ Set environment variables or create a `.env` file:
 ## License
 
 MIT
+
+## Container deployment
+
+```sh
+docker build -t realtime-chat-api .
+docker run --rm -p 127.0.0.1:8000:8000 -v chat-data:/data \
+  -e SECRET_KEY="$(openssl rand -hex 32)" realtime-chat-api
+```
+
+Open http://localhost:8000/docs and check `GET /health`. Deploy this container
+on a service that supports WebSocket upgrades and a persistent volume. Set a
+stable `SECRET_KEY` in the host environment. Run one process because presence
+and WebSocket connections are held in memory. Message history is public under
+the current room model, so use sample messages for demos.
